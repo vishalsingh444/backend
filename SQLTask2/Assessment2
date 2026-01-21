@@ -1,0 +1,373 @@
+RESTORE FILELISTONLY
+FROM DISK = '/var/opt/mssql/data/Session2.bak';
+
+RESTORE DATABASE [Session2]
+FROM DISK = '/var/opt/mssql/data/Session2.bak'
+WITH
+MOVE 'Session 2'     TO '/var/opt/mssql/data/Session2.mdf',
+MOVE 'Session 2_log' TO '/var/opt/mssql/data/Session2_log.ldf';
+
+
+SELECT name FROM sys.databases;
+
+USE Session2;
+GO
+
+--1
+Select e.FirstName, e.LastName From Employees e INNER JOIN Orders o on e.EmployeeID = o.EmployeeID Where OrderDate BETWEEN '1995-08-15' And '1997-08-15';
+
+--2
+Select Distinct o.EmployeeID from Orders o where OrderDate < '1996-10-16';
+
+--3
+Select Sum(od.Quantity) as TotalProducts from Orders o INNER JOIN OrderDetails od on o.OrderID = od.OrderID WHERE o.OrderDate >= '1997-01-13' AND o.OrderDate <  '1997-04-17';
+
+--4
+Select Sum(od.Quantity) as TotalProducts from Employees e 
+INNER JOIN Orders o on e.EmployeeID = o.EmployeeID
+INNER JOIN OrderDetails od on o.OrderID = od.OrderID
+WHERE e.FirstName = 'Anne' And e.LastName = 'Dodsworth' 
+AND o.OrderDate >= '1997-01-13' AND o.OrderDate <  '1997-04-17'; 
+
+--5 
+Select Count(*) from Employees e INNER JOIN Orders o on e.EmployeeID = o.EmployeeID where FirstName = 'Robert' And LastName = 'King';
+
+--6
+Select Sum(od.Quantity) from Employees e 
+INNER JOIN Orders o on e.EmployeeID = o.EmployeeID
+INNER JOIN OrderDetails od on o.OrderID = od.OrderID
+Where e.FirstName = 'Robert' And e.LastName = 'King'
+And o.OrderDate BETWEEN '1996-08-15' And '1997-08-15';
+
+--7 
+Select e.EmployeeID, e.FirstName + ' ' + e.LastName as FullName, e.HomePhone From Employees e 
+Join Orders o on e.EmployeeID = o.EmployeeID Where o.OrderDate BETWEEN '1997-01-13' And '1997-04-16';
+
+--8 
+Select Top 1 p.ProductId, p.ProductName, COUNT(Distinct od.OrderID) as NumberOrders FROM Products p 
+JOIN OrderDetails od on od.ProductID = p.ProductID
+GROUP BY p.ProductID, p.ProductName
+ORDER BY Count(distinct od.OrderID) DESC;
+
+--9 
+Select Top 5 p.ProductID, p.ProductName, Sum(od.Quantity) From Products p 
+Join OrderDetails od on od.ProductID = p.ProductID
+Group By p.ProductID, p.ProductName 
+ORDER BY SUM(od.Quantity) ASC;
+
+--10
+Select Sum(od.Quantity * od.UnitPrice) From Employees e 
+join Orders o on e.EmployeeID = o.EmployeeID
+join OrderDetails od on od.OrderID = o.OrderID
+where e.FirstName = 'Laura' And e.LastName = 'Callahan'
+AND o.OrderDate >= '1997-01-13'
+AND o.OrderDate <  '1997-01-14';
+
+--11
+Select Count(Distinct o.EmployeeID) From Orders o  
+join OrderDetails od on od.OrderID = o.OrderID
+join Products p on p.ProductID = od.ProductID
+WHERE p.ProductName IN (
+    'Gorgonzola Telino',
+    'Gnocchi di nonna Alice',
+    'Raclette Courdavault',
+    'Camembert Pierrot'
+)
+AND o.OrderDate >= '1997-01-01'
+AND o.OrderDate <  '1997-02-01';
+
+--12
+Select e.FirstName + ' ' + e.LastName as FullName From Employees e 
+JOIN Orders o on o.EmployeeID = e.EmployeeID 
+join OrderDetails od on od.OrderID = o.OrderID
+join Products p on p.ProductID = od.ProductID
+WHERE p.ProductName = 'Tofu'
+AND o.OrderDate >= '1997-01-13'
+AND o.OrderDate <  '1997-01-31';
+
+--13 
+SELECT DISTINCT
+    e.EmployeeID,
+    CONCAT(e.FirstName, ' ', e.LastName) AS FullName,
+    DATEDIFF(DAY, e.BirthDate, GETDATE()) AS AgeInDays,
+    DATEDIFF(MONTH, e.BirthDate, GETDATE()) AS AgeInMonths,
+    DATEDIFF(YEAR, e.BirthDate, GETDATE()) AS AgeInYears
+FROM Employees e
+JOIN Orders o ON e.EmployeeID = o.EmployeeID
+WHERE MONTH(o.OrderDate) = 8;
+
+--14
+Select s.CompanyName, Count(o.OrderID) From Orders o  
+Join Shippers s on o.ShipperID = s.ShipperID 
+GROUP BY s.ShipperID, s.CompanyName;
+
+--15
+Select s.CompanyName, Sum(od.Quantity) From Shippers s
+join Orders o on o.ShipperID = s.ShipperID
+join OrderDetails od on od.OrderID = o.OrderID
+GROUP BY s.CompanyName
+
+--16 
+Select Top 1 s.ShipperID, s.CompanyName, Count(o.OrderID) as OrderCount From Shippers s
+join Orders o on o.ShipperID = s.ShipperID
+GROUP BY s.ShipperID, s.CompanyName ORDER BY OrderCount DESC;
+
+--17
+Select Top 1 s.ShipperID, s.CompanyName, Sum(od.Quantity) as OrderCount From Shippers s
+join Orders o on o.ShipperID = s.ShipperID
+join OrderDetails od on od.OrderID = o.OrderID
+ Where o.OrderDate BETWEEN '1996-08-10' And '1998-09-20'
+GROUP BY s.ShipperID, s.CompanyName ORDER BY OrderCount DESC;
+
+--18
+SELECT
+    e.EmployeeID,
+    CONCAT(e.FirstName, ' ', e.LastName) AS FullName
+FROM Employees e
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM Orders o
+    WHERE o.EmployeeID = e.EmployeeID
+    AND o.OrderDate >= '1997-04-04'
+    AND o.OrderDate <  '1997-04-05'
+);
+
+--19
+SELECT 
+    SUM(od.Quantity) AS TotalProductsShipped
+FROM Employees e
+JOIN Orders o ON e.EmployeeID = o.EmployeeID
+JOIN OrderDetails od ON o.OrderID = od.OrderID
+WHERE e.FirstName = 'Steven'
+  AND e.LastName  = 'Buchanan';
+
+--20
+SELECT 
+    COUNT(o.OrderID) AS TotalOrders
+FROM Employees e
+JOIN Orders o ON e.EmployeeID = o.EmployeeID
+JOIN Shippers s ON o.ShipVia = s.ShipperID
+WHERE e.FirstName = 'Michael'
+  AND e.LastName  = 'Suyama'
+  AND s.CompanyName = 'Federal Shipping';
+
+
+--21
+SELECT 
+    COUNT(DISTINCT o.OrderID) AS TotalOrders
+FROM Orders o
+JOIN OrderDetails od ON o.OrderID = od.OrderID
+JOIN Products p ON od.ProductID = p.ProductID
+JOIN Suppliers s ON p.SupplierID = s.SupplierID
+WHERE s.Country IN ('UK', 'Germany');
+
+--22
+SELECT 
+    SUM(od.Quantity * od.UnitPrice) AS TotalAmount
+FROM Orders o
+JOIN OrderDetails od ON o.OrderID = od.OrderID
+JOIN Products p ON od.ProductID = p.ProductID
+JOIN Suppliers s ON p.SupplierID = s.SupplierID
+WHERE s.CompanyName = 'Exotic Liquids'
+  AND o.OrderDate >= '1997-01-01'
+  AND o.OrderDate <  '1997-02-01';
+
+--23
+SELECT DISTINCT
+    d.OrderDate
+FROM Orders d
+WHERE d.OrderDate >= '1997-01-01'
+  AND d.OrderDate <  '1997-02-01'
+  AND NOT EXISTS (
+      SELECT 1
+      FROM Orders o
+      JOIN OrderDetails od ON o.OrderID = od.OrderID
+      JOIN Products p ON od.ProductID = p.ProductID
+      JOIN Suppliers s ON p.SupplierID = s.SupplierID
+      WHERE s.CompanyName = 'Tokyo Traders'
+        AND o.OrderDate = d.OrderDate
+);
+
+--24
+SELECT e.EmployeeID, CONCAT(e.FirstName, ' ', e.LastName) AS FullName
+FROM Employees e
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM Orders o
+    JOIN OrderDetails od ON o.OrderID = od.OrderID
+    JOIN Products p ON od.ProductID = p.ProductID
+    JOIN Suppliers s ON p.SupplierID = s.SupplierID
+    WHERE o.EmployeeID = e.EmployeeID
+      AND s.CompanyName = 'Ma Maison'
+      AND o.OrderDate >= '1997-05-01'
+      AND o.OrderDate <  '1997-06-01'
+);
+
+--25
+SELECT TOP 1
+    s.ShipperID,
+    s.CompanyName,
+    SUM(od.Quantity) AS TotalProducts
+FROM Shippers s
+JOIN Orders o ON s.ShipperID = o.ShipVia
+JOIN OrderDetails od ON o.OrderID = od.OrderID
+WHERE o.OrderDate >= '1997-09-01'
+  AND o.OrderDate <  '1997-11-01'
+GROUP BY s.ShipperID, s.CompanyName
+ORDER BY TotalProducts ASC;
+
+--26
+SELECT
+    p.ProductID,
+    p.ProductName
+FROM Products p
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM Orders o
+    JOIN OrderDetails od ON o.OrderID = od.OrderID
+    WHERE od.ProductID = p.ProductID
+      AND o.OrderDate >= '1997-08-01'
+      AND o.OrderDate <  '1997-09-01'
+);
+
+--27
+SELECT
+    CONCAT(e.FirstName, ' ', e.LastName) AS EmployeeName,
+    p.ProductName
+FROM Employees e
+CROSS JOIN Products p
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM Orders o
+    JOIN OrderDetails od ON o.OrderID = od.OrderID
+    WHERE o.EmployeeID = e.EmployeeID
+      AND od.ProductID = p.ProductID
+)
+ORDER BY EmployeeName, p.ProductName;
+
+--28
+SELECT TOP 1
+    s.ShipperID,
+    s.CompanyName,
+    COUNT(o.OrderID) AS TotalOrders
+FROM Shippers s
+JOIN Orders o ON s.ShipperID = o.ShipVia
+WHERE MONTH(o.OrderDate) IN (4,5,6)
+  AND YEAR(o.OrderDate) IN (1996,1997)
+GROUP BY s.ShipperID, s.CompanyName
+ORDER BY TotalOrders DESC;
+
+--29
+SELECT TOP 1
+    s.Country,
+    SUM(od.Quantity) AS TotalProducts
+FROM Suppliers s
+JOIN Products p ON s.SupplierID = p.SupplierID
+JOIN OrderDetails od ON p.ProductID = od.ProductID
+JOIN Orders o ON od.OrderID = o.OrderID
+WHERE o.OrderDate >= '1997-01-01'
+  AND o.OrderDate <  '1998-01-01'
+GROUP BY s.Country
+ORDER BY TotalProducts DESC;
+
+--30
+SELECT 
+    AVG(DATEDIFF(DAY, o.OrderDate, o.ShippedDate)) AS AvgShippingDays
+FROM Orders o
+WHERE o.ShippedDate IS NOT NULL;
+
+--31
+SELECT TOP 1
+    s.ShipperID,
+    s.CompanyName,
+    AVG(DATEDIFF(DAY, o.OrderDate, o.ShippedDate)) AS AvgShippingDays
+FROM Shippers s
+JOIN Orders o ON s.ShipperID = o.ShipperID
+WHERE o.ShippedDate IS NOT NULL
+GROUP BY s.ShipperID, s.CompanyName
+ORDER BY AvgShippingDays ASC;
+
+--union
+SELECT *
+FROM (
+    SELECT TOP 1
+        o.OrderID,
+        CONCAT(e.FirstName, ' ', e.LastName) AS EmployeeName,
+        SUM(od.Quantity) AS NumberOfProducts,
+        DATEDIFF(DAY, o.OrderDate, o.ShippedDate) AS ShippingDays,
+        s.CompanyName AS ShipperName,
+        1 AS ResultType
+    FROM Orders o
+    JOIN Employees e ON o.EmployeeID = e.EmployeeID
+    JOIN OrderDetails od ON o.OrderID = od.OrderID
+    JOIN Shippers s ON o.ShipperID = s.ShipperID
+    WHERE o.ShippedDate IS NOT NULL
+    GROUP BY 
+        o.OrderID, e.FirstName, e.LastName,
+        o.OrderDate, o.ShippedDate, s.CompanyName
+    ORDER BY DATEDIFF(DAY, o.OrderDate, o.ShippedDate) ASC
+) AS LeastShipping
+
+UNION ALL
+
+SELECT *
+FROM (
+    SELECT TOP 1
+        o.OrderID,
+        CONCAT(e.FirstName, ' ', e.LastName) AS EmployeeName,
+        SUM(od.Quantity) AS NumberOfProducts,
+        DATEDIFF(DAY, o.OrderDate, o.ShippedDate) AS ShippingDays,
+        s.CompanyName AS ShipperName,
+        2 AS ResultType
+    FROM Orders o
+    JOIN Employees e ON o.EmployeeID = e.EmployeeID
+    JOIN OrderDetails od ON o.OrderID = od.OrderID
+    JOIN Shippers s ON o.ShipperID = s.ShipperID
+    WHERE o.ShippedDate IS NOT NULL
+    GROUP BY 
+        o.OrderID, e.FirstName, e.LastName,
+        o.OrderDate, o.ShippedDate, s.CompanyName
+    ORDER BY DATEDIFF(DAY, o.OrderDate, o.ShippedDate) DESC
+) AS MaxShipping;
+
+SELECT *
+FROM (
+    SELECT TOP 1
+        p.ProductID,
+        p.ProductName,
+        od.UnitPrice,
+        1 AS ResultType
+    FROM Orders o
+    JOIN OrderDetails od ON o.OrderID = od.OrderID
+    JOIN Products p ON od.ProductID = p.ProductID
+    WHERE o.OrderDate >= '1997-10-08'
+      AND o.OrderDate <  '1997-10-15'
+    ORDER BY od.UnitPrice ASC
+) AS CheapestProduct
+
+UNION ALL
+
+SELECT *
+FROM (
+    SELECT TOP 1
+        p.ProductID,
+        p.ProductName,
+        od.UnitPrice,
+        2 AS ResultType
+    FROM Orders o
+    JOIN OrderDetails od ON o.OrderID = od.OrderID
+    JOIN Products p ON od.ProductID = p.ProductID
+    WHERE o.OrderDate >= '1997-10-08'
+      AND o.OrderDate <  '1997-10-15'
+    ORDER BY od.UnitPrice DESC
+) AS CostliestProduct;
+
+SELECT DISTINCT
+    CASE 
+        WHEN s.ShipperID = 2 THEN 'Express Speedy'
+        WHEN s.ShipperID = 3 THEN 'United Package'
+        WHEN s.ShipperID = 1 THEN 'Shipping Federal'
+    END AS ShipperName
+FROM Orders o
+JOIN Shippers s ON o.ShipVia = s.ShipperID
+WHERE o.EmployeeID IN (1, 3, 5, 7);

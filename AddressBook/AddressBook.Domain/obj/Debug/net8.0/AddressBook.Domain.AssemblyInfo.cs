@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AddressBook.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7d33ded5c576dac310cb91a354a01a8b17b9be60")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2e7cbacb5628cea492aba6b42220af2571e56fd7")]
 [assembly: System.Reflection.AssemblyProductAttribute("AddressBook.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AddressBook.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

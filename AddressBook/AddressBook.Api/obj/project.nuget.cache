@@ -1,9 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "CQsmf39EAoQ=",
+  "dgSpecHash": "nk6OWFGkQHM=",
   "success": true,
   "projectFilePath": "/Users/vishal/Documents/backend/AddressBook/AddressBook.Api/AddressBook.Api.csproj",
   "expectedPackageFiles": [
+    "/Users/vishal/.nuget/packages/automapper/13.0.1/automapper.13.0.1.nupkg.sha512",
     "/Users/vishal/.nuget/packages/azure.core/1.47.1/azure.core.1.47.1.nupkg.sha512",
     "/Users/vishal/.nuget/packages/azure.identity/1.14.2/azure.identity.1.14.2.nupkg.sha512",
     "/Users/vishal/.nuget/packages/microsoft.aspnetcore.openapi/8.0.22/microsoft.aspnetcore.openapi.8.0.22.nupkg.sha512",

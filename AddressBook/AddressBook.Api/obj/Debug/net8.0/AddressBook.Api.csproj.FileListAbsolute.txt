@@ -5,6 +5,7 @@
 /Users/vishal/Documents/backend/AddressBook/AddressBook.Api/bin/Debug/net8.0/AddressBook.Api.runtimeconfig.json
 /Users/vishal/Documents/backend/AddressBook/AddressBook.Api/bin/Debug/net8.0/AddressBook.Api.dll
 /Users/vishal/Documents/backend/AddressBook/AddressBook.Api/bin/Debug/net8.0/AddressBook.Api.pdb
+/Users/vishal/Documents/backend/AddressBook/AddressBook.Api/bin/Debug/net8.0/AutoMapper.dll
 /Users/vishal/Documents/backend/AddressBook/AddressBook.Api/bin/Debug/net8.0/Azure.Core.dll
 /Users/vishal/Documents/backend/AddressBook/AddressBook.Api/bin/Debug/net8.0/Azure.Identity.dll
 /Users/vishal/Documents/backend/AddressBook/AddressBook.Api/bin/Debug/net8.0/Microsoft.AspNetCore.OpenApi.dll

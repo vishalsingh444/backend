@@ -23,6 +23,8 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddScoped<IContactService, ContactService>();
 
+builder.Services.AddAutoMapper(typeof(AddressBook.Application.Mapping.ContactProfile).Assembly);
+
 var app = builder.Build();
 
 // Configure middleware

@@ -1,0 +1,16 @@
+/Users/vishal/Documents/backend/AddressBook/AddressBook.Application/bin/Debug/net8.0/AddressBook.Application.deps.json
+/Users/vishal/Documents/backend/AddressBook/AddressBook.Application/bin/Debug/net8.0/AddressBook.Application.dll
+/Users/vishal/Documents/backend/AddressBook/AddressBook.Application/bin/Debug/net8.0/AddressBook.Application.pdb
+/Users/vishal/Documents/backend/AddressBook/AddressBook.Application/bin/Debug/net8.0/AddressBook.Domain.dll
+/Users/vishal/Documents/backend/AddressBook/AddressBook.Application/bin/Debug/net8.0/AddressBook.Domain.pdb
+/Users/vishal/Documents/backend/AddressBook/AddressBook.Application/obj/Debug/net8.0/AddressBook.Application.csproj.AssemblyReference.cache
+/Users/vishal/Documents/backend/AddressBook/AddressBook.Application/obj/Debug/net8.0/AddressBook.Application.GeneratedMSBuildEditorConfig.editorconfig
+/Users/vishal/Documents/backend/AddressBook/AddressBook.Application/obj/Debug/net8.0/AddressBook.Application.AssemblyInfoInputs.cache
+/Users/vishal/Documents/backend/AddressBook/AddressBook.Application/obj/Debug/net8.0/AddressBook.Application.AssemblyInfo.cs
+/Users/vishal/Documents/backend/AddressBook/AddressBook.Application/obj/Debug/net8.0/AddressBook.Application.csproj.CoreCompileInputs.cache
+/Users/vishal/Documents/backend/AddressBook/AddressBook.Application/obj/Debug/net8.0/AddressBook.Application.sourcelink.json
+/Users/vishal/Documents/backend/AddressBook/AddressBook.Application/obj/Debug/net8.0/AddressB.D20ADDB1.Up2Date
+/Users/vishal/Documents/backend/AddressBook/AddressBook.Application/obj/Debug/net8.0/AddressBook.Application.dll
+/Users/vishal/Documents/backend/AddressBook/AddressBook.Application/obj/Debug/net8.0/refint/AddressBook.Application.dll
+/Users/vishal/Documents/backend/AddressBook/AddressBook.Application/obj/Debug/net8.0/AddressBook.Application.pdb
+/Users/vishal/Documents/backend/AddressBook/AddressBook.Application/obj/Debug/net8.0/ref/AddressBook.Application.dll

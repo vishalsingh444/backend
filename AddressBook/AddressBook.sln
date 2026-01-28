@@ -1,0 +1,40 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AddressBook.Api", "AddressBook.Api\AddressBook.Api.csproj", "{4C0AE559-B398-4DA7-9F8B-A567FA2E928A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AddressBook.Application", "AddressBook.Application\AddressBook.Application.csproj", "{1542F4B4-0713-4CAE-9E78-9775896B7F69}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AddressBook.Domain", "AddressBook.Domain\AddressBook.Domain.csproj", "{C9120C6A-84A8-400E-BB55-C67E8F17B6D2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AddressBook.Infrastructure", "AddressBook.Infrastructure\AddressBook.Infrastructure.csproj", "{00776D73-418A-4C73-93F8-5BB68F93C042}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4C0AE559-B398-4DA7-9F8B-A567FA2E928A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4C0AE559-B398-4DA7-9F8B-A567FA2E928A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4C0AE559-B398-4DA7-9F8B-A567FA2E928A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4C0AE559-B398-4DA7-9F8B-A567FA2E928A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1542F4B4-0713-4CAE-9E78-9775896B7F69}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1542F4B4-0713-4CAE-9E78-9775896B7F69}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1542F4B4-0713-4CAE-9E78-9775896B7F69}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1542F4B4-0713-4CAE-9E78-9775896B7F69}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C9120C6A-84A8-400E-BB55-C67E8F17B6D2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C9120C6A-84A8-400E-BB55-C67E8F17B6D2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C9120C6A-84A8-400E-BB55-C67E8F17B6D2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C9120C6A-84A8-400E-BB55-C67E8F17B6D2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00776D73-418A-4C73-93F8-5BB68F93C042}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00776D73-418A-4C73-93F8-5BB68F93C042}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00776D73-418A-4C73-93F8-5BB68F93C042}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00776D73-418A-4C73-93F8-5BB68F93C042}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

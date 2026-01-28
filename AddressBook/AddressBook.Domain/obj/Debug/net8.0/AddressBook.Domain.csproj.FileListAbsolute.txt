@@ -1,0 +1,12 @@
+/Users/vishal/Documents/backend/AddressBook/AddressBook.Domain/bin/Debug/net8.0/AddressBook.Domain.deps.json
+/Users/vishal/Documents/backend/AddressBook/AddressBook.Domain/bin/Debug/net8.0/AddressBook.Domain.dll
+/Users/vishal/Documents/backend/AddressBook/AddressBook.Domain/bin/Debug/net8.0/AddressBook.Domain.pdb
+/Users/vishal/Documents/backend/AddressBook/AddressBook.Domain/obj/Debug/net8.0/AddressBook.Domain.GeneratedMSBuildEditorConfig.editorconfig
+/Users/vishal/Documents/backend/AddressBook/AddressBook.Domain/obj/Debug/net8.0/AddressBook.Domain.AssemblyInfoInputs.cache
+/Users/vishal/Documents/backend/AddressBook/AddressBook.Domain/obj/Debug/net8.0/AddressBook.Domain.AssemblyInfo.cs
+/Users/vishal/Documents/backend/AddressBook/AddressBook.Domain/obj/Debug/net8.0/AddressBook.Domain.csproj.CoreCompileInputs.cache
+/Users/vishal/Documents/backend/AddressBook/AddressBook.Domain/obj/Debug/net8.0/AddressBook.Domain.sourcelink.json
+/Users/vishal/Documents/backend/AddressBook/AddressBook.Domain/obj/Debug/net8.0/AddressBook.Domain.dll
+/Users/vishal/Documents/backend/AddressBook/AddressBook.Domain/obj/Debug/net8.0/refint/AddressBook.Domain.dll
+/Users/vishal/Documents/backend/AddressBook/AddressBook.Domain/obj/Debug/net8.0/AddressBook.Domain.pdb
+/Users/vishal/Documents/backend/AddressBook/AddressBook.Domain/obj/Debug/net8.0/ref/AddressBook.Domain.dll
